@@ -168,7 +168,7 @@ services:
     restart: unless-stopped
 
   tiles3d-proxy:
-    image: traefik:3.7.19
+    image: traefik:v3.8.0
     container_name: traefik-tiles3d-proxy
     restart: unless-stopped
     networks:
