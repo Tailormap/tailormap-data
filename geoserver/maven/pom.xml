@@ -38,6 +38,22 @@
         </repository>
     </repositories>
     <pluginRepositories/>
+    <dependencyManagement>
+        <!-- Override vulnerable transitive dependencies of GeoServer (CVE-2026-54399, CVE-2026-54428). Remove when
+             GeoServer ships a fixed version. -->
+        <dependencies>
+            <dependency>
+                <groupId>org.apache.httpcomponents.core5</groupId>
+                <artifactId>httpcore5</artifactId>
+                <version>5.4.4</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.httpcomponents.core5</groupId>
+                <artifactId>httpcore5-h2</artifactId>
+                <version>5.4.4</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
     <dependencies>
         <dependency>
             <groupId>org.geoserver.web</groupId>
@@ -120,6 +136,8 @@
                                 <exclude>**/git.properties</exclude>
                                 <exclude>**/META-INF/maven/**</exclude>
                                 <exclude>**/data/**</exclude>
+                                <!-- replaced by the versions in dependencyManagement -->
+                                <exclude>WEB-INF/lib/httpcore5-*.jar</exclude>
                             </excludes>
                         </overlay>
                     </overlays>
