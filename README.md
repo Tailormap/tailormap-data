@@ -186,8 +186,8 @@ docker cp sqlserver:/tmp/geodata.bak mssql/docker-entrypoint-initdb.d/geodata.ba
 ## GeoServer
 
 GeoServer comes preconfigured with three `geodata` datastores from the above databases (postgis/oracle/sqlserver) and
-one
-`osm` datastore from postgis only. For each database there is a workspace (postgis/oracle/sqlserver) that has a few
+the `osm` and `forms` datastores from postgis only. The `forms` schema has tables for testing edit forms, such as
+`observation` for combination lists of attribute values. For each database there is a workspace (postgis/oracle/sqlserver) that has a few
 layers published.
 The global WMS config is limited to EPSG:28992, EPSG:4326 and EPSG:3857 and creating tiled layers by default is off.
 WCS is turned off.
@@ -220,6 +220,6 @@ You can add the attribute sources in Tailormap admin using `oracle`, `postgis` o
 and using the `geodata` user.
 
 For Oracle you must use database `/FREEPDB1` and schema `GEODATA`,
-for PostGIS you must use database `geodata` with schemas `public` and/or `osm`,
+for PostGIS you must use database `geodata` with schemas `public`, `osm` and/or `forms`,
 for SQL Server you must use database `geodata;encrypt=false` with schema `dbo` because the SQL Server JDBC driver
 defaults to using TLS with and SQL Server does that with a self-signed certificate by default. 
