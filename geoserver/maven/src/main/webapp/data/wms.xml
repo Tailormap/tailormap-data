@@ -48,6 +48,7 @@
     <string>28992</string>
     <string>4326</string>
     <string>3857</string>
+    <string>3034</string>
   </srs>
   <watermark>
     <enabled>false</enabled>
