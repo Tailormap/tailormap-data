@@ -41,7 +41,7 @@ jobs:
       - name: 'Build tailormap-data images'
         id: build-tailormap-data-images
         if: steps.files-changed.outputs.images == 'true'
-        run: docker compose -f ./docker-compose.yml build --pull --parallel --compress
+        run: docker compose -f ./docker-compose.yml build --pull --parallel postgis oracle sqlserver
 
       - name: 'Start tailormap-data database images'
         if: ${{ steps.build-tailormap-data-images.conclusion == 'success' }}
@@ -53,5 +53,9 @@ jobs:
           docker logs oracle
           printf "\nSQL Server logs:\n"
           docker logs sqlserver
-        
 
+      - name: 'Build GeoServer image'
+        if: ${{ github.event.pull_request && contains(github.event.pull_request.changed_files, 'geoserver') }}
+        run: |
+          docker compose -f ./docker-compose.yml build --pull geoserver
+  
