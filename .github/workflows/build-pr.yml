@@ -7,6 +7,7 @@ concurrency:
 env:
   COMPOSE_BAKE: true
   BUILDX_NO_DEFAULT_ATTESTATIONS: true
+  GEOSERVER_DATA_DIR: '/opt/geoserver-data'
 
 on:
   pull_request:
@@ -54,8 +55,16 @@ jobs:
           printf "\nSQL Server logs:\n"
           docker logs sqlserver
 
+      - name: 'Check for relevant file changes in geoserver stack'
+        id: geoserver-files-changed
+        uses: dorny/paths-filter@v4
+        with:
+          filters: |
+            images:
+              - 'geoserver/**'
+
       - name: 'Build GeoServer image'
-        if: ${{ github.event.pull_request && contains(github.event.pull_request.changed_files, 'geoserver') }}
+        if: ${{ steps.geoserver-files-changed.outputs.images == 'true' }}
         run: |
-          docker compose -f ./docker-compose.yml build --pull geoserver
+          docker compose -f ./docker-compose.yml build --pull --no-cache --build-arg GEOSERVER_DATA_DIR=${{ env.GEOSERVER_DATA_DIR }} geoserver
   
