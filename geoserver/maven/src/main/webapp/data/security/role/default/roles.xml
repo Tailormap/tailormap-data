@@ -3,10 +3,14 @@
     <roleList>
         <role id="ADMIN"/>
         <role id="GROUP_ADMIN"/>
+        <role id="ROLE_TAILORMAP_SECURED"/>
     </roleList>
     <userList>
         <userRoles username="admin">
             <roleRef roleID="ADMIN"/>
+        </userRoles>
+        <userRoles username="tailormap-secured">
+            <roleRef roleID="ROLE_TAILORMAP_SECURED"/>
         </userRoles>
     </userList>
     <groupList/>
